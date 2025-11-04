@@ -1,0 +1,46 @@
+
+
+{% extends "blog/base.html" %}
+{% block title %} {% if mode == "edit" %} Edit Post {% else %} New Post {% endif %} - Mini Blog {% endblock %}
+
+{% block content %}
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div>
+            {{ form.title.label_tag }} {{ form.title }}
+            {{ form.title.errors }}
+        </div>
+
+        <div>
+            {{ form.content.label_tag }} {{ form.content }}
+            {{ form.content.errors }}
+        </div>
+
+        <div>
+            {{ form.author.label_tag }} {{ form.author }}
+            {{ form.author.errors }}
+        </div>
+
+        <div>
+    {{ form.category.label_tag }}
+    {{ form.category.errors }}
+
+    <select name="category" onchange="document.getElementById('categoryForm').submit()">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if selected_category == cat.id|stringformat:"s" %}selected{% endif %}>
+                {{ cat.title }}
+            </option>
+        {% endfor %}
+    </select>
+
+</div>
+
+
+        <button class="btn btn-primary" type="submit">
+            {% if mode == "edit" %} Update {% else %} Create {% endif %}
+        </button>
+        <a href="{% url 'blog:post_list' %}">Go Back</a>
+    </form>
+{% endblock %}
